@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Library Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <button class="floating-register-btn" data-section="register">
+        <span class="register-text">Register New User</span>
+    </button>
+
+    <header class="royal-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="royal-logo">
+                    <h1><span class="crown"></span>Library Managemnet</h1>
+                    <p class="tagline">Excellence in Knowledge Management</p>
+                </div>
+                <nav class="royal-nav">
+                    <button class="royal-nav-btn active" data-section="dashboard">
+                        <span class="nav-icon">📊</span>Dashboard
+                    </button>
+                    <button class="royal-nav-btn" data-section="search">
+                        <span class="nav-icon">🔍</span>Search Books
+                    </button>
+                    <button class="royal-nav-btn" data-section="manage">
+                        <span class="nav-icon">📚</span>Manage Books
+                    </button>
+                    <button class="royal-nav-btn" data-section="user-management">
+                        <span class="nav-icon">👥</span>Users
+                    </button>
+                    <button class="royal-nav-btn" data-section="borrow">
+                        <span class="nav-icon">📖</span>Borrow/Return
+                    </button>
+                    <button class="royal-nav-btn" data-section="history">
+                        <span class="nav-icon">📜</span>History
+                    </button>
+                    <button class="royal-nav-btn" data-section="categories">
+                        <span class="nav-icon">🏷️</span>Categories
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="royal-main">
+        <div class="container">
+            
+            <section id="dashboard" class="royal-section active">
+                <div class="section-header">
+                    <h2 class="royal-title">Library Dashboard</h2>
+                    <p class="section-subtitle">Overview of your royal library operations</p>
+                </div>
+                <div class="royal-stats-grid">
+                    <div class="royal-stat-card books">
+                        <div class="stat-icon">📚</div>
+                        <div class="stat-content">
+                            <h3 id="totalBooks">0</h3>
+                            <p>Total Books</p>
+                        </div>
+                        <div class="stat-accent"></div>
+                    </div>
+                    <div class="royal-stat-card available">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-content">
+                            <h3 id="availableBooks">0</h3>
+                            <p>Available Books</p>
+                        </div>
+                        <div class="stat-accent"></div>
+                    </div>
+                    <div class="royal-stat-card borrowed">
+                        <div class="stat-icon">📤</div>
+                        <div class="stat-content">
+                            <h3 id="borrowedBooks">0</h3>
+                            <p>Borrowed Books</p>
+                        </div>
+                        <div class="stat-accent"></div>
+                    </div>
+                    <div class="royal-stat-card users">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-content">
+                            <h3 id="totalBorrowers">0</h3>
+                            <p>Registered Users</p>
+                        </div>
+                        <div class="stat-accent"></div>
+                    </div>
+                </div>
+                <div class="dashboard-content">
+                    <div class="dashboard-card">
+                        <h3 class="card-title">Recent Transactions</h3>
+                        <div id="recentTransactions"></div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3 class="card-title">Recent Registrations</h3>
+                        <div id="recentRegistrations"></div>
+                    </div>
+                </div>
+            </section>
+
+            
+            <section id="search" class="royal-section">
+                <div class="section-header">
+                    <h2 class="royal-title">Search Books</h2>
+                    <p class="section-subtitle">Find books in our royal collection</p>
+                </div>
+                <div class="royal-search-controls">
+                    <div class="search-input-group">
+                        <input type="text" id="searchInput" class="royal-form-control" placeholder="Search by title, author, or ISBN...">
+                        <span class="input-icon">🔍</span>
+                    </div>
+                    <div class="royal-filters">
+                        <select id="categoryFilter" class="royal-form-control">
+                            <option value="">All Categories</option>
+                        </select>
+                        <select id="availabilityFilter" class="royal-form-control">
+                            <option value="">All Books</option>
+                            <option value="available">Available Only</option>
+                            <option value="borrowed">Borrowed Only</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="searchResults" class="royal-books-grid"></div>
+            </section>
+
+            
+            <section id="manage" class="royal-section">
+                <div class="section-header">
+                    <h2 class="royal-title">Manage Books</h2>
+                    <p class="section-subtitle">Add, edit, and organize your book collection</p>
+                    <button class="royal-btn royal-btn-primary" id="addBookBtn">
+                        <span class="btn-icon">➕</span> Add New Book
+                    </button>
+                </div>
+                <div id="manageResults" class="royal-books-grid"></div>
+                
+                
+                <div id="bookModal" class="royal-modal hidden">
+                    <div class="modal-backdrop"></div>
+                    <div class="royal-modal-content">
+                        <div class="modal-header">
+                            <h3 id="modalTitle" class="modal-title">Add New Book</h3>
+                            <button class="modal-close" id="closeModal">✕</button>
+                        </div>
+                        <form id="bookForm" class="modal-body">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="royal-label">Title *</label>
+                                    <input type="text" id="bookTitle" class="royal-form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="royal-label">Author *</label>
+                                    <input type="text" id="bookAuthor" class="royal-form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="royal-label">ISBN *</label>
+                                    <input type="text" id="bookIsbn" class="royal-form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="royal-label">Category *</label>
+                                    <select id="bookCategory" class="royal-form-control" required>
+                                        <option value="">Select Category</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="royal-label">Publish Year</label>
+                                    <input type="number" id="bookYear" class="royal-form-control" min="1000" max="2025">
+                                </div>
+                                <div class="form-group">
+                                    <label class="royal-label">Total Copies *</label>
+                                    <input type="number" id="bookCopies" class="royal-form-control" min="1" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="royal-label">Description</label>
+                                <textarea id="bookDescription" class="royal-form-control" rows="3"></textarea>
+                            </div>
+                        </form>
+                        <div class="modal-footer">
+                            <button type="button" class="royal-btn royal-btn-secondary" id="cancelBook">Cancel</button>
+                            <button type="submit" class="royal-btn royal-btn-primary" id="saveBook">Save Book</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            
+            <section id="register" class="royal-section">
+                <div class="section-header">
+                    <h2 class="royal-title">User Registration</h2>
+                    <p class="section-subtitle">Register new members to our royal library</p>
+                </div>
+                
+                <div class="registration-container">
+                    <div class="royal-card">
+                        <div class="card-body">
+                            <form id="userRegistrationForm">
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label class="royal-label">Full Name *</label>
+                                        <input type="text" id="userName" class="royal-form-control" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="royal-label">Email Address *</label>
+                                        <input type="email" id="userEmail" class="royal-form-control" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="royal-label">Phone Number *</label>
+                                        <input type="tel" id="userPhone" class="royal-form-control" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="royal-label">Date of Birth</label>
+                                        <input type="date" id="userDob" class="royal-form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="royal-label">Address</label>
+                                    <textarea id="userAddress" class="royal-form-control" rows="3" placeholder="Optional - Enter your address"></textarea>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="button" class="royal-btn royal-btn-secondary" id="clearRegistrationForm">Clear Form</button>
+                                    <button type="submit" class="royal-btn royal-btn-primary" id="registerUser">Register User</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            
+            <section id="user-management" class="royal-section">
+                <div class="section-header">
+                    <h2 class="royal-title">User Management</h2>
+                    <p class="section-subtitle">Manage registered library members</p>
+                    <div class="user-stats">
+                        <div class="stat-badge active">Active: <span id="activeUsersCount">0</span></div>
+                        <div class="stat-badge total">Total: <span id="totalUsersCount">0</span></div>
+                    </div>
+                </div>
+                
+                <div class="royal-search-controls">
+                    <div class="search-input-group">
+                        <input type="text" id="userSearchInput" class="royal-form-control" placeholder="Search by name, email, or ID...">
+                        <span class="input-icon">👤</span>
+                    </div>
+                    <div class="royal-filters">
+                        <select id="userStatusFilter" class="royal-form-control">
+                            <option value="">All Users</option>
+                            <option value="active">Active Only</option>
+                            <option value="inactive">Inactive Only</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div id="usersList" class="royal-users-grid"></div>
+                
+                
+                <div id="userModal" class="royal-modal hidden">
+                    <div class="modal-backdrop"></div>
+                    <div class="royal-modal-content">
+                        <div class="modal-header">
+                            <h3 id="userModalTitle" class="modal-title">User Details</h3>
+                            <button class="modal-close" id="closeUserModal">✕</button>
+                        </div>
+                        <div class="modal-body" id="userModalBody">
+                            
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="royal-btn royal-btn-secondary" id="closeUserModalBtn">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            
+            <section id="borrow" class="royal-section">
+                <div class="section-header">
+                    <h2 class="royal-title">Borrow/Return Books</h2>
+                    <p class="section-subtitle">Manage book borrowing and returns</p>
+                </div>
+                
+                <div class="borrow-controls">
+                    <div class="search-input-group">
+                        <input type="text" id="borrowerSearchInput" class="royal-form-control" placeholder="Enter Borrower ID, name, or email...">
+                        <span class="input-icon">👤</span>
+                    </div>
+                    <button class="royal-btn royal-btn-primary" id="loadBorrowerBtn">Load Borrower</button>
+                </div>
+                
+                <div id="borrowerSuggestions" class="royal-suggestions-list hidden"></div>
+                
+                <div id="borrowerInfo" class="royal-card hidden">
+                    <div class="card-body">
+                        <h3 class="card-title">Borrower Information</h3>
+                        <div id="borrowerDetails"></div>
+                    </div>
+                </div>
+
+                <div id="borrowSection" class="hidden">
+                    <h3 class="section-subtitle">Available Books</h3>
+                    <div class="search-input-group">
+                        <input type="text" id="borrowSearchInput" class="royal-form-control" placeholder="Search books to borrow...">
+                        <span class="input-icon">🔍</span>
+                    </div>
+                    <div id="borrowableBooks" class="royal-books-grid"></div>
+                </div>
+
+                <div id="returnSection" class="hidden">
+                    <h3 class="section-subtitle">Return Books</h3>
+                    <div id="returnableBooks" class="royal-books-grid"></div>
+                </div>
+            </section>
+
+            <section id="history" class="royal-section">
+                <div class="section-header">
+                    <h2 class="royal-title">Borrowing History</h2>
+                    <p class="section-subtitle">View transaction history for library members</p>
+                </div>
+                
+                <div class="borrow-controls">
+                    <div class="search-input-group">
+                        <input type="text" id="historyBorrowerSearch" class="royal-form-control" placeholder="Enter Borrower ID, name, or email...">
+                        <span class="input-icon">👤</span>
+                    </div>
+                    <button class="royal-btn royal-btn-primary" id="loadHistoryBtn">Load History</button>
+                </div>
+                <div id="historyResults"></div>
+            </section>
+
+            <section id="categories" class="royal-section">
+                <div class="section-header">
+                    <h2 class="royal-title">Categories</h2>
+                    <p class="section-subtitle">Organize books by categories</p>
+                    <button class="royal-btn royal-btn-primary" id="addCategoryBtn">
+                        <span class="btn-icon">➕</span> Add Category
+                    </button>
+                </div>
+                <div id="categoriesList" class="royal-categories-grid"></div>
+                
+                <div id="categoryModal" class="royal-modal hidden">
+                    <div class="modal-backdrop"></div>
+                    <div class="royal-modal-content">
+                        <div class="modal-header">
+                            <h3 class="modal-title">Add New Category</h3>
+                            <button class="modal-close" id="closeCategoryModal">✕</button>
+                        </div>
+                        <form id="categoryForm" class="modal-body">
+                            <div class="form-group">
+                                <label class="royal-label">Category Name *</label>
+                                <input type="text" id="categoryName" class="royal-form-control" required>
+                            </div>
+                        </form>
+                        <div class="modal-footer">
+                            <button type="button" class="royal-btn royal-btn-secondary" id="cancelCategory">Cancel</button>
+                            <button type="submit" class="royal-btn royal-btn-primary" id="saveCategory">Save Category</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="notification" class="royal-notification hidden">
+        <div class="notification-content">
+            <span id="notificationMessage"></span>
+            <button id="closeNotification">✕</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
